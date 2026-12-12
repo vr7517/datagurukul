@@ -36,6 +36,8 @@ model User {
   assignedTasks   Task[]                @relation("TaskAssignee")
   meetingAttends  MeetingAttendance[]
   notifications   Notification[]
+  techSelections  TechnologySelection[]
+  executionRuns   CodeExecutionRun[]
   createdAt       DateTime            @default(now())
   updatedAt       DateTime            @updatedAt
 
@@ -408,4 +410,63 @@ model DatasetVersion {
 enum DatasetFormat {
   CSV
   PARQUET
+}
+
+model Technology {
+  id            String                @id @default(cuid())
+  slug          String                @unique
+  name          String
+  category      String
+  executionMode TechExecutionMode
+  description   String
+  isRecommended Boolean               @default(false)
+  selections    TechnologySelection[]
+}
+
+model TechnologySelection {
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId    String
+  technologyId String
+  technology   Technology     @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+  choiceMode   TechChoiceMode @default(RECOMMENDED_CHOICE)
+  selectedAt   DateTime       @default(now())
+
+  @@unique([userId, projectId, technologyId])
+  @@index([userId, projectId])
+}
+
+model CodeExecutionRun {
+  id           String            @id @default(cuid())
+  userId       String
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId    String?
+  language     ExecutionLanguage
+  code         String
+  status       String
+  durationMs   Int
+  rowCount     Int               @default(0)
+  outputJson   Json?
+  errorMessage String?
+  createdAt    DateTime          @default(now())
+
+  @@index([userId, createdAt])
+}
+
+enum TechExecutionMode {
+  NATIVE_WORKSPACE
+  GUIDED_SIMULATION
+  FILE_EXCHANGE
+}
+
+enum TechChoiceMode {
+  FREE_CHOICE
+  RECOMMENDED_CHOICE
+  CHALLENGE_MODE
+}
+
+enum ExecutionLanguage {
+  SQL
+  PYTHON
 }

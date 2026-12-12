@@ -1,8 +1,8 @@
 # DataGurukul — Implementation Status
 
 **Last Updated:** 2026-12-12  
-**Current Phase:** Phase 7 — Data Room (Completed on `feature/data-room`)  
-**Active Branch:** `feature/data-room`
+**Current Phase:** Phase 8 — Developer Workspace and Technology Choices (Completed on `feature/developer-workspace`)  
+**Active Branch:** `feature/developer-workspace`
 
 ## 1. Repository Audit Summary
 
@@ -29,8 +29,9 @@
 | 4 | Career Pathways | Completed | Merged to `develop` |
 | 5 | Virtual Companies & Teams | Completed | Merged to `develop` |
 | 6 | Projects, Tasks & Meetings | Completed | Merged to `develop` |
-| 7 | Data Room | Completed | `Dataset`, `DatasetVersion`, Nexora CSV fixtures, bounded preview/filter, HMAC signed access, audit logs, and `/data-room` UI |
-| 8 | Developer Workspace & Tech Choices | Next | Monaco Editor, SQL & restricted Python workspaces, technology registry (Free/Recommended/Challenge) |
+| 7 | Data Room | Completed | Merged to `develop` |
+| 8 | Developer Workspace & Tech Choices | Completed | Lazy Monaco Editor, isolated DuckDB SQL & AST-restricted Python execution, technology registry, and `/workspace` UI |
+| 9 | Simulation Engine | Next | Scenario versions (immutable once started), simulation lifecycle, business events, unexpected requirements |
 | 3–14 | Core Modules & Release | Pending | Sequential milestone execution |
 
 ## 3. Initial Risk Register

@@ -28,7 +28,7 @@ const navItems: NavItem[] = [
   { label: "Company & Team", href: "/company", icon: Building2, badge: "Nexora" },
   { label: "Meetings & Tasks", href: "/meetings", icon: MessageSquare },
   { label: "Data Room", href: "/data-room", icon: Database },
-  { label: "Workspace", href: "#workspace", icon: Code2 },
+  { label: "Workspace", href: "/workspace", icon: Code2 },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

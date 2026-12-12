@@ -214,3 +214,30 @@ export const DatasetPreviewQuerySchema = z.object({
   search: z.string().trim().max(100).optional(),
 });
 export type DatasetPreviewQuery = z.infer<typeof DatasetPreviewQuerySchema>;
+
+export const ExecutionLanguageSchema = z.enum(["SQL", "PYTHON"]);
+export type ExecutionLanguage = z.infer<typeof ExecutionLanguageSchema>;
+
+export const ExecuteCodeRequestSchema = z.object({
+  language: ExecutionLanguageSchema,
+  code: z.string().trim().min(1).max(20000),
+  projectId: z.string().optional(),
+});
+export type ExecuteCodeRequest = z.infer<typeof ExecuteCodeRequestSchema>;
+
+export const ExecuteCodeResponseSchema = z.object({
+  status: z.enum(["ok", "error"]),
+  durationMs: z.number().int().nonnegative(),
+  columns: z.array(z.string()).default([]),
+  rows: z.array(z.record(z.unknown())).default([]),
+  stdout: z.string().default(""),
+  error: z.string().nullable().default(null),
+});
+export type ExecuteCodeResponse = z.infer<typeof ExecuteCodeResponseSchema>;
+
+export const SelectTechnologyRequestSchema = z.object({
+  projectId: z.string().min(1),
+  technologySlug: z.string().min(1).max(64),
+  choiceMode: z.enum(["FREE_CHOICE", "RECOMMENDED_CHOICE", "CHALLENGE_MODE"]),
+});
+export type SelectTechnologyRequest = z.infer<typeof SelectTechnologyRequestSchema>;

@@ -4,9 +4,11 @@ import {
   AttendMeetingRequestSchema,
   DatasetPreviewQuerySchema,
   EnrollCareerRequestSchema,
+  ExecuteCodeRequestSchema,
   JoinCompanyTeamRequestSchema,
   LoginRequestSchema,
   RegisterRequestSchema,
+  SelectTechnologyRequestSchema,
   ServiceHealthSchema,
   SubmitAssessmentRequestSchema,
   UpdateTaskStatusRequestSchema,
@@ -81,5 +83,18 @@ describe("contracts", () => {
 
     const preview = DatasetPreviewQuerySchema.parse({ limit: "20", offset: "0" });
     expect(preview.limit).toBe(20);
+
+    const execReq = ExecuteCodeRequestSchema.parse({
+      language: "SQL",
+      code: "SELECT region, SUM(net_amount) AS revenue FROM orders GROUP BY region;",
+    });
+    expect(execReq.language).toBe("SQL");
+
+    const techSel = SelectTechnologyRequestSchema.parse({
+      projectId: "proj_1",
+      technologySlug: "sql",
+      choiceMode: "RECOMMENDED_CHOICE",
+    });
+    expect(techSel.choiceMode).toBe("RECOMMENDED_CHOICE");
   });
 });
