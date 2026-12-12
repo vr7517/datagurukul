@@ -16,7 +16,8 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
     "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
-    "prisma:validate": "prisma validate --schema=prisma/schema.prisma"
+    "prisma:validate": "prisma validate --schema=prisma/schema.prisma",
+    "prisma:seed": "pnpm --filter @datagurukul/api exec tsx ../../prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3"
