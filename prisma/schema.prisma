@@ -42,6 +42,9 @@ model User {
   aiSessions      AiSession[]
   submissions     DeliverableSubmission[]
   evaluationRuns  EvaluationRun[]
+  skillProfiles   SkillProfile[]
+  reportCards     ReportCard[]
+  portfolioEntries PortfolioEntry[]
   createdAt       DateTime            @default(now())
   updatedAt       DateTime            @updatedAt
 
@@ -654,4 +657,52 @@ model EvaluationResult {
   evidenceCount       Int
   reviewerFeedback    String
   evaluatedAt         DateTime      @default(now())
+}
+
+model SkillProfile {
+  id                     String   @id @default(cuid())
+  userId                 String
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skillSlug              String
+  demonstratedProficiency Float
+  confidence             Float
+  evidenceCount          Int
+  lastEvidencedAt        DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@unique([userId, skillSlug])
+}
+
+model ReportCard {
+  id                  String   @id @default(cuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerSlug          String
+  readinessStatus     String
+  overallProficiency  Float
+  adaptabilityScore   Float
+  evidenceConfidence  Float
+  strengths           String[]
+  improvementAreas    String[]
+  generatedAt         DateTime @default(now())
+
+  @@index([userId, generatedAt])
+}
+
+model PortfolioEntry {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId       String
+  title           String
+  companyName     String
+  verifiedSummary String
+  technologies    String[]
+  weightedScore   Float
+  shareSlug       String   @unique
+  isPublic        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
 }

@@ -9,6 +9,7 @@ import { EvaluationsModule } from "./evaluations/evaluations.module";
 import { HealthController } from "./health/health.controller";
 import { MeetingsModule } from "./meetings/meetings.module";
 import { NotificationsModule } from "./notifications/notifications.module";
+import { PortfolioModule } from "./portfolio/portfolio.module";
 import { PrismaModule } from "./prisma/prisma.module";
 import { ProjectsModule } from "./projects/projects.module";
 import { SimulationsModule } from "./simulations/simulations.module";
@@ -31,6 +32,7 @@ import { WorkspaceModule } from "./workspace/workspace.module";
     SimulationsModule,
     AiTeammatesModule,
     EvaluationsModule,
+    PortfolioModule,
   ],
   controllers: [HealthController],
 })

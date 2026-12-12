@@ -288,3 +288,13 @@ export const SubmitDeliverableRequestSchema = z.object({
   completionMinutes: z.number().int().positive().max(10080),
 });
 export type SubmitDeliverableRequest = z.infer<typeof SubmitDeliverableRequestSchema>;
+
+export const PublishPortfolioEntryRequestSchema = z.object({
+  projectId: z.string().min(1),
+  title: z.string().trim().min(3).max(160),
+  companyName: z.string().trim().min(2).max(120),
+  verifiedSummary: z.string().trim().min(20).max(2000),
+  technologies: z.array(z.string().min(1)).min(1),
+  isPublic: z.boolean().default(false),
+});
+export type PublishPortfolioEntryRequest = z.infer<typeof PublishPortfolioEntryRequestSchema>;

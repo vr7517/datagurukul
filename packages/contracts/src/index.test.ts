@@ -8,6 +8,7 @@ import {
   ExecuteCodeRequestSchema,
   JoinCompanyTeamRequestSchema,
   LoginRequestSchema,
+  PublishPortfolioEntryRequestSchema,
   RegisterRequestSchema,
   SelectTechnologyRequestSchema,
   ServiceHealthSchema,
@@ -122,5 +123,16 @@ describe("contracts", () => {
       completionMinutes: 65,
     });
     expect(deliverable.completionMinutes).toBe(65);
+
+    const portfolio = PublishPortfolioEntryRequestSchema.parse({
+      projectId: "nexora-revenue-decline",
+      title: "Nexora Revenue Decline Investigation",
+      companyName: "Nexora Commerce",
+      verifiedSummary:
+        "Identified discount stacking and Apparel return spikes driving a 9% net revenue drop.",
+      technologies: ["SQL", "Python"],
+      isPublic: false,
+    });
+    expect(portfolio.isPublic).toBe(false);
   });
 });
