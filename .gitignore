@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build outputs
+.next/
+dist/
+build/
+out/
+.turbo/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & coverage
+*.log
+coverage/
+.nyc_output/
+.pytest_cache/
