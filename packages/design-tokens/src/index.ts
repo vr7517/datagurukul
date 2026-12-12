@@ -10,6 +10,20 @@ export const colors = {
   accentMuted: "#647D91",
 } as const;
 
+export const darkColors = {
+  background: "#141517",
+  surface: "#1C1E21",
+  textPrimary: "#F3F3F0",
+  textSecondary: "#9BA0A6",
+  border: "#2C2F33",
+  accentMuted: "#7E9AB0",
+} as const;
+
+export const typography = {
+  fontSans: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+  fontMono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+} as const;
+
 export const spacing = {
   xs: "0.25rem",
   sm: "0.5rem",

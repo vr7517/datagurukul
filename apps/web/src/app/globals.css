@@ -9,6 +9,15 @@
   --dg-accent-muted: #647d91;
 }
 
+.dark {
+  --dg-bg: #141517;
+  --dg-surface: #1c1e21;
+  --dg-text-primary: #f3f3f0;
+  --dg-text-secondary: #9ba0a6;
+  --dg-border: #2c2f33;
+  --dg-accent-muted: #7e9ab0;
+}
+
 body {
   background-color: var(--dg-bg);
   color: var(--dg-text-primary);
