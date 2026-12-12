@@ -270,3 +270,21 @@ export const AiChatRequestSchema = z.object({
   requestedTool: z.string().optional(),
 });
 export type AiChatRequest = z.infer<typeof AiChatRequestSchema>;
+
+export const SubmitDeliverableRequestSchema = z.object({
+  projectId: z.string().min(1),
+  technologySlug: z.string().min(1).max(64),
+  executiveSummary: z.string().trim().min(20).max(4000),
+  findingsMarkdown: z.string().trim().min(20).max(20000),
+  evidenceArtifacts: z
+    .array(
+      z.object({
+        kind: z.enum(["SQL_QUERY", "PYTHON_SCRIPT", "CHART", "REPORT"]),
+        title: z.string().min(1),
+        reference: z.string().min(1),
+      }),
+    )
+    .min(1),
+  completionMinutes: z.number().int().positive().max(10080),
+});
+export type SubmitDeliverableRequest = z.infer<typeof SubmitDeliverableRequestSchema>;

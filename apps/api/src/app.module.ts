@@ -5,6 +5,7 @@ import { AuthModule } from "./auth/auth.module";
 import { CareersModule } from "./careers/careers.module";
 import { CompaniesModule } from "./companies/companies.module";
 import { DataRoomModule } from "./data-room/data-room.module";
+import { EvaluationsModule } from "./evaluations/evaluations.module";
 import { HealthController } from "./health/health.controller";
 import { MeetingsModule } from "./meetings/meetings.module";
 import { NotificationsModule } from "./notifications/notifications.module";
@@ -29,6 +30,7 @@ import { WorkspaceModule } from "./workspace/workspace.module";
     WorkspaceModule,
     SimulationsModule,
     AiTeammatesModule,
+    EvaluationsModule,
   ],
   controllers: [HealthController],
 })

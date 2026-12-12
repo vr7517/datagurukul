@@ -13,6 +13,7 @@ import {
   ServiceHealthSchema,
   StartSimulationRequestSchema,
   SubmitAssessmentRequestSchema,
+  SubmitDeliverableRequestSchema,
   UpdateTaskStatusRequestSchema,
 } from "./index";
 
@@ -107,5 +108,19 @@ describe("contracts", () => {
       message: "Should I join orders and refunds on order_id?",
     });
     expect(aiChat.personaRole).toBe("SENIOR_ANALYST");
+
+    const deliverable = SubmitDeliverableRequestSchema.parse({
+      projectId: "proj_nexora",
+      technologySlug: "sql",
+      executiveSummary:
+        "Net revenue declined due to aggressive discount stacking and Apparel refund spikes.",
+      findingsMarkdown:
+        "Segmenting orders by category reveals 30% discount stacking in Apparel with 28% returns.",
+      evidenceArtifacts: [
+        { kind: "SQL_QUERY", title: "Regional Net Margin Query", reference: "run_123" },
+      ],
+      completionMinutes: 65,
+    });
+    expect(deliverable.completionMinutes).toBe(65);
   });
 });

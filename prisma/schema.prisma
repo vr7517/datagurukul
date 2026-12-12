@@ -40,6 +40,8 @@ model User {
   executionRuns   CodeExecutionRun[]
   simulations     SimulationInstance[]
   aiSessions      AiSession[]
+  submissions     DeliverableSubmission[]
+  evaluationRuns  EvaluationRun[]
   createdAt       DateTime            @default(now())
   updatedAt       DateTime            @updatedAt
 
@@ -591,4 +593,65 @@ enum AiPersonaRole {
   DATA_ENGINEER
   BUSINESS_STAKEHOLDER
   CAREER_MENTOR
+}
+
+model Rubric {
+  id                  String          @id @default(cuid())
+  slug                String          @unique
+  title               String
+  technicalWeight     Int             @default(30)
+  businessWeight      Int             @default(25)
+  outputWeight        Int             @default(20)
+  problemSolvingWeight Int            @default(15)
+  communicationWeight Int             @default(10)
+  evaluationRuns      EvaluationRun[]
+  createdAt           DateTime        @default(now())
+}
+
+model DeliverableSubmission {
+  id               String          @id @default(cuid())
+  userId           String
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId        String
+  technologySlug   String
+  executiveSummary String
+  findingsMarkdown String
+  evidenceArtifacts Json
+  completionMinutes Int            @default(45)
+  submittedAt      DateTime        @default(now())
+  evaluationRuns   EvaluationRun[]
+
+  @@index([userId, projectId])
+}
+
+model EvaluationRun {
+  id           String                @id @default(cuid())
+  userId       String
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissionId String
+  submission   DeliverableSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  rubricId     String
+  rubric       Rubric                @relation(fields: [rubricId], references: [id], onDelete: Restrict)
+  status       String                @default("COMPLETED")
+  result       EvaluationResult?
+  createdAt    DateTime              @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model EvaluationResult {
+  id                  String        @id @default(cuid())
+  runId               String        @unique
+  run                 EvaluationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  technicalScore      Int
+  businessScore       Int
+  outputScore         Int
+  problemSolvingScore Int
+  communicationScore  Int
+  weightedScore       Float
+  efficiencyMinutes   Int
+  confidenceScore     Float
+  evidenceCount       Int
+  reviewerFeedback    String
+  evaluatedAt         DateTime      @default(now())
 }
