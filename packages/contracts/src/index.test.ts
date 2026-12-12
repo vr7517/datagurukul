@@ -10,6 +10,7 @@ import {
   RegisterRequestSchema,
   SelectTechnologyRequestSchema,
   ServiceHealthSchema,
+  StartSimulationRequestSchema,
   SubmitAssessmentRequestSchema,
   UpdateTaskStatusRequestSchema,
 } from "./index";
@@ -96,5 +97,8 @@ describe("contracts", () => {
       choiceMode: "RECOMMENDED_CHOICE",
     });
     expect(techSel.choiceMode).toBe("RECOMMENDED_CHOICE");
+
+    const simStart = StartSimulationRequestSchema.parse({ scenarioSlug: "nexora-revenue-decline" });
+    expect(simStart.scenarioSlug).toBe("nexora-revenue-decline");
   });
 });

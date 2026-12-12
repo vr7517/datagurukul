@@ -9,6 +9,7 @@ import { MeetingsModule } from "./meetings/meetings.module";
 import { NotificationsModule } from "./notifications/notifications.module";
 import { PrismaModule } from "./prisma/prisma.module";
 import { ProjectsModule } from "./projects/projects.module";
+import { SimulationsModule } from "./simulations/simulations.module";
 import { UsersModule } from "./users/users.module";
 import { WorkspaceModule } from "./workspace/workspace.module";
 
@@ -25,6 +26,7 @@ import { WorkspaceModule } from "./workspace/workspace.module";
     MeetingsModule,
     DataRoomModule,
     WorkspaceModule,
+    SimulationsModule,
   ],
   controllers: [HealthController],
 })

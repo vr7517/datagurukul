@@ -24,6 +24,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Workplace", href: "/", icon: LayoutDashboard },
+  { label: "Simulation", href: "/simulation", icon: LayoutDashboard },
   { label: "Career Pathways", href: "/careers", icon: Briefcase, badge: "Analyst" },
   { label: "Company & Team", href: "/company", icon: Building2, badge: "Nexora" },
   { label: "Meetings & Tasks", href: "/meetings", icon: MessageSquare },

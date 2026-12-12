@@ -38,6 +38,7 @@ model User {
   notifications   Notification[]
   techSelections  TechnologySelection[]
   executionRuns   CodeExecutionRun[]
+  simulations     SimulationInstance[]
   createdAt       DateTime            @default(now())
   updatedAt       DateTime            @updatedAt
 
@@ -469,4 +470,66 @@ enum TechChoiceMode {
 enum ExecutionLanguage {
   SQL
   PYTHON
+}
+
+model Scenario {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  title       String
+  companySlug String
+  careerSlug  String
+  description String
+  versions    ScenarioVersion[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model ScenarioVersion {
+  id                     String               @id @default(cuid())
+  scenarioId             String
+  scenario               Scenario             @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  versionNumber          Int
+  stages                 String[]
+  unexpectedRequirements Json
+  isPublished            Boolean              @default(true)
+  isLocked               Boolean              @default(false)
+  instances              SimulationInstance[]
+  createdAt              DateTime             @default(now())
+
+  @@unique([scenarioId, versionNumber])
+}
+
+model SimulationInstance {
+  id                String            @id @default(cuid())
+  userId            String
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenarioVersionId String
+  scenarioVersion   ScenarioVersion   @relation(fields: [scenarioVersionId], references: [id], onDelete: Restrict)
+  status            SimulationStatus  @default(ACTIVE)
+  currentStageIndex Int               @default(0)
+  progressPercent   Int               @default(0)
+  startedAt         DateTime          @default(now())
+  completedAt       DateTime?
+  events            SimulationEvent[]
+
+  @@index([userId, status])
+  @@index([scenarioVersionId])
+}
+
+model SimulationEvent {
+  id           String             @id @default(cuid())
+  instanceId   String
+  instance     SimulationInstance @relation(fields: [instanceId], references: [id], onDelete: Cascade)
+  eventType    String
+  title        String
+  payload      Json?
+  occurredAt   DateTime           @default(now())
+
+  @@index([instanceId, occurredAt])
+}
+
+enum SimulationStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
 }

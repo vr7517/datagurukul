@@ -1,8 +1,8 @@
 # DataGurukul — Implementation Status
 
 **Last Updated:** 2026-12-12  
-**Current Phase:** Phase 8 — Developer Workspace and Technology Choices (Completed on `feature/developer-workspace`)  
-**Active Branch:** `feature/developer-workspace`
+**Current Phase:** Phase 9 — Simulation Engine (Completed on `feature/simulation-engine`)  
+**Active Branch:** `feature/simulation-engine`
 
 ## 1. Repository Audit Summary
 
@@ -30,8 +30,9 @@
 | 5 | Virtual Companies & Teams | Completed | Merged to `develop` |
 | 6 | Projects, Tasks & Meetings | Completed | Merged to `develop` |
 | 7 | Data Room | Completed | Merged to `develop` |
-| 8 | Developer Workspace & Tech Choices | Completed | Lazy Monaco Editor, isolated DuckDB SQL & AST-restricted Python execution, technology registry, and `/workspace` UI |
-| 9 | Simulation Engine | Next | Scenario versions (immutable once started), simulation lifecycle, business events, unexpected requirements |
+| 8 | Developer Workspace & Tech Choices | Completed | Merged to `develop` |
+| 9 | Simulation Engine | Completed | Immutable `ScenarioVersion`, `SimulationInstance`, `SimulationEvent`, unexpected requirements, Nexora `scenario.json`, and `/simulation` UI |
+| 10 | AI Teammates | Next | 5 personas (PM, Senior Analyst, Data Engineer, Stakeholder, Career Mentor), SSE streaming, permission-bound audited tools |
 | 3–14 | Core Modules & Release | Pending | Sequential milestone execution |
 
 ## 3. Initial Risk Register

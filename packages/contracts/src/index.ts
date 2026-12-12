@@ -241,3 +241,15 @@ export const SelectTechnologyRequestSchema = z.object({
   choiceMode: z.enum(["FREE_CHOICE", "RECOMMENDED_CHOICE", "CHALLENGE_MODE"]),
 });
 export type SelectTechnologyRequest = z.infer<typeof SelectTechnologyRequestSchema>;
+
+export const StartSimulationRequestSchema = z.object({
+  scenarioSlug: z.string().min(2).max(64),
+});
+export type StartSimulationRequest = z.infer<typeof StartSimulationRequestSchema>;
+
+export const TriggerSimulationEventRequestSchema = z.object({
+  eventType: z.string().min(2).max(64),
+  title: z.string().min(2).max(200),
+  payload: z.record(z.unknown()).optional(),
+});
+export type TriggerSimulationEventRequest = z.infer<typeof TriggerSimulationEventRequestSchema>;
