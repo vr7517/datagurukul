@@ -70,6 +70,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2">
             <Badge variant="accent">Simulation Ready</Badge>
+            <Link href="/auth/login">
+              <Button variant="secondary" size="sm">
+                Sign in
+              </Button>
+            </Link>
             <ThemeToggle />
           </div>
         </div>

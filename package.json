@@ -18,6 +18,9 @@
     "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
     "prisma:validate": "prisma validate --schema=prisma/schema.prisma"
   },
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  },
   "devDependencies": {
     "prettier": "^3.4.2",
     "prisma": "^6.2.1",

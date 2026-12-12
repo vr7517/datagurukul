@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { ApiEnvSchema, ServiceHealthSchema } from "./index";
+import {
+  ApiEnvSchema,
+  LoginRequestSchema,
+  RegisterRequestSchema,
+  ServiceHealthSchema,
+} from "./index";
 
 describe("contracts", () => {
   it("validates a valid health payload", () => {
@@ -18,5 +23,32 @@ describe("contracts", () => {
     expect(env.NODE_ENV).toBe("development");
     expect(env.API_PORT).toBe(4000);
     expect(env.LOG_LEVEL).toBe("info");
+    expect(env.SESSION_TTL_HOURS).toBe(168);
+  });
+
+  it("validates RegisterRequestSchema and rejects short passwords", () => {
+    const valid = RegisterRequestSchema.parse({
+      email: "analyst@nexora.example",
+      fullName: "Aarav Sharma",
+      password: "strong-password-123",
+      organizationSlug: "nexora-commerce",
+    });
+    expect(valid.email).toBe("analyst@nexora.example");
+
+    expect(() =>
+      RegisterRequestSchema.parse({
+        email: "analyst@nexora.example",
+        fullName: "A",
+        password: "short",
+      }),
+    ).toThrow();
+  });
+
+  it("validates LoginRequestSchema", () => {
+    const parsed = LoginRequestSchema.parse({
+      email: "analyst@nexora.example",
+      password: "strong-password-123",
+    });
+    expect(parsed.email).toBe("analyst@nexora.example");
   });
 });
