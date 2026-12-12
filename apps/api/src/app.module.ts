@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { AiTeammatesModule } from "./ai-teammates/ai-teammates.module";
 import { AuditModule } from "./audit/audit.module";
 import { AuthModule } from "./auth/auth.module";
 import { CareersModule } from "./careers/careers.module";
@@ -27,6 +28,7 @@ import { WorkspaceModule } from "./workspace/workspace.module";
     DataRoomModule,
     WorkspaceModule,
     SimulationsModule,
+    AiTeammatesModule,
   ],
   controllers: [HealthController],
 })

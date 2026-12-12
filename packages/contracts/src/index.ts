@@ -253,3 +253,20 @@ export const TriggerSimulationEventRequestSchema = z.object({
   payload: z.record(z.unknown()).optional(),
 });
 export type TriggerSimulationEventRequest = z.infer<typeof TriggerSimulationEventRequestSchema>;
+
+export const AiPersonaRoleSchema = z.enum([
+  "PROJECT_MANAGER",
+  "SENIOR_ANALYST",
+  "DATA_ENGINEER",
+  "BUSINESS_STAKEHOLDER",
+  "CAREER_MENTOR",
+]);
+export type AiPersonaRole = z.infer<typeof AiPersonaRoleSchema>;
+
+export const AiChatRequestSchema = z.object({
+  personaRole: AiPersonaRoleSchema,
+  message: z.string().trim().min(1).max(4000),
+  simulationId: z.string().optional(),
+  requestedTool: z.string().optional(),
+});
+export type AiChatRequest = z.infer<typeof AiChatRequestSchema>;

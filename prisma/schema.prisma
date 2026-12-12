@@ -39,6 +39,7 @@ model User {
   techSelections  TechnologySelection[]
   executionRuns   CodeExecutionRun[]
   simulations     SimulationInstance[]
+  aiSessions      AiSession[]
   createdAt       DateTime            @default(now())
   updatedAt       DateTime            @updatedAt
 
@@ -532,4 +533,62 @@ enum SimulationStatus {
   ACTIVE
   PAUSED
   COMPLETED
+}
+
+model AiPersona {
+  id           String        @id @default(cuid())
+  role         AiPersonaRole @unique
+  name         String
+  title        String
+  systemPrompt String
+  allowedTools String[]
+  sessions     AiSession[]
+  createdAt    DateTime      @default(now())
+}
+
+model AiSession {
+  id           String       @id @default(cuid())
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  personaId    String
+  persona      AiPersona    @relation(fields: [personaId], references: [id], onDelete: Cascade)
+  simulationId String?
+  messages     AiMessage[]
+  toolCalls    AiToolCall[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([userId, personaId])
+}
+
+model AiMessage {
+  id        String    @id @default(cuid())
+  sessionId String
+  session   AiSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sender    String
+  content   String
+  createdAt DateTime  @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+model AiToolCall {
+  id          String    @id @default(cuid())
+  sessionId   String
+  session     AiSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  toolName    String
+  arguments   Json
+  status      String
+  result      Json?
+  executedAt  DateTime  @default(now())
+
+  @@index([sessionId, executedAt])
+}
+
+enum AiPersonaRole {
+  PROJECT_MANAGER
+  SENIOR_ANALYST
+  DATA_ENGINEER
+  BUSINESS_STAKEHOLDER
+  CAREER_MENTOR
 }

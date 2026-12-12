@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  AiChatRequestSchema,
   ApiEnvSchema,
   AttendMeetingRequestSchema,
   DatasetPreviewQuerySchema,
@@ -100,5 +101,11 @@ describe("contracts", () => {
 
     const simStart = StartSimulationRequestSchema.parse({ scenarioSlug: "nexora-revenue-decline" });
     expect(simStart.scenarioSlug).toBe("nexora-revenue-decline");
+
+    const aiChat = AiChatRequestSchema.parse({
+      personaRole: "SENIOR_ANALYST",
+      message: "Should I join orders and refunds on order_id?",
+    });
+    expect(aiChat.personaRole).toBe("SENIOR_ANALYST");
   });
 });
