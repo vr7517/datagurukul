@@ -1,0 +1,35 @@
+name: Feature Request / Milestone Task
+description: Propose or track a DataGurukul feature or milestone task
+title: "[feat]: "
+labels: ["type:feature"]
+body:
+  - type: input
+    id: phase
+    attributes:
+      label: Phase / Module
+      placeholder: "e.g., Phase 1 / Foundation or Module 9 / Data Room"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & Business Purpose
+      description: Describe the workplace simulation capability and user value.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      value: |
+        - [ ] Backend domain logic & validation
+        - [ ] Shared contracts & API documentation
+        - [ ] Frontend states (loading, empty, success, error)
+        - [ ] Unit & integration tests passing
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security & Authorization Notes
+      description: Roles, tenant boundaries, or execution isolation requirements.
