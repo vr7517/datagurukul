@@ -204,6 +204,7 @@ model VirtualCompany {
   teammates   VirtualTeammate[]
   memberships TeamMembership[]
   projects    Project[]
+  datasets    Dataset[]
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
 }
@@ -370,4 +371,41 @@ enum MeetingType {
   STANDUP
   REVIEW
   PRESENTATION
+}
+
+model Dataset {
+  id          String           @id @default(cuid())
+  companyId   String
+  company     VirtualCompany   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  description String
+  isPublished Boolean          @default(true)
+  versions    DatasetVersion[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@unique([companyId, slug])
+}
+
+model DatasetVersion {
+  id             String        @id @default(cuid())
+  datasetId      String
+  dataset        Dataset       @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  versionNumber  Int
+  format         DatasetFormat
+  storageKey     String
+  checksumSha256 String
+  rowCount       Int
+  sizeBytes      Int
+  schemaColumns  Json
+  sampleRows     Json?
+  createdAt      DateTime      @default(now())
+
+  @@unique([datasetId, versionNumber])
+}
+
+enum DatasetFormat {
+  CSV
+  PARQUET
 }

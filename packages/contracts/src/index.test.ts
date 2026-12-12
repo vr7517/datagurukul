@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ApiEnvSchema,
   AttendMeetingRequestSchema,
+  DatasetPreviewQuerySchema,
   EnrollCareerRequestSchema,
   JoinCompanyTeamRequestSchema,
   LoginRequestSchema,
@@ -77,5 +78,8 @@ describe("contracts", () => {
     expect(AttendMeetingRequestSchema.parse({ notes: "Confirmed AOV hypothesis" }).notes).toContain(
       "AOV",
     );
+
+    const preview = DatasetPreviewQuerySchema.parse({ limit: "20", offset: "0" });
+    expect(preview.limit).toBe(20);
   });
 });

@@ -1,7 +1,7 @@
 import { BadRequestException } from "@nestjs/common";
-import type { ZodSchema } from "zod";
+import type { z } from "zod";
 
-export function parseWithSchema<T>(schema: ZodSchema<T>, input: unknown): T {
+export function parseWithSchema<S extends z.ZodTypeAny>(schema: S, input: unknown): z.output<S> {
   const result = schema.safeParse(input);
   if (!result.success) {
     throw new BadRequestException({

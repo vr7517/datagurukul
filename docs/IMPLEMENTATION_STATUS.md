@@ -1,8 +1,8 @@
 # DataGurukul — Implementation Status
 
 **Last Updated:** 2026-12-12  
-**Current Phase:** Phase 6 — Projects, Tasks, and Meetings (Completed on `feature/projects-and-meetings`)  
-**Active Branch:** `feature/projects-and-meetings`
+**Current Phase:** Phase 7 — Data Room (Completed on `feature/data-room`)  
+**Active Branch:** `feature/data-room`
 
 ## 1. Repository Audit Summary
 
@@ -28,8 +28,9 @@
 | 3 | Identity & User Management | Completed | Merged to `develop` |
 | 4 | Career Pathways | Completed | Merged to `develop` |
 | 5 | Virtual Companies & Teams | Completed | Merged to `develop` |
-| 6 | Projects, Tasks & Meetings | Completed | `Project`, `Task`, `TaskDependency`, `Meeting`, `MeetingAttendance`, `Notification`, dependency-guarded transitions, and `/meetings` UI |
-| 7 | Data Room | Next | Dataset catalogue, CSV/Parquet uploads, versioning, data dictionary, schema inspection, and signed file access |
+| 6 | Projects, Tasks & Meetings | Completed | Merged to `develop` |
+| 7 | Data Room | Completed | `Dataset`, `DatasetVersion`, Nexora CSV fixtures, bounded preview/filter, HMAC signed access, audit logs, and `/data-room` UI |
+| 8 | Developer Workspace & Tech Choices | Next | Monaco Editor, SQL & restricted Python workspaces, technology registry (Free/Recommended/Challenge) |
 | 3–14 | Core Modules & Release | Pending | Sequential milestone execution |
 
 ## 3. Initial Risk Register

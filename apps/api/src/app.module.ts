@@ -3,6 +3,7 @@ import { AuditModule } from "./audit/audit.module";
 import { AuthModule } from "./auth/auth.module";
 import { CareersModule } from "./careers/careers.module";
 import { CompaniesModule } from "./companies/companies.module";
+import { DataRoomModule } from "./data-room/data-room.module";
 import { HealthController } from "./health/health.controller";
 import { MeetingsModule } from "./meetings/meetings.module";
 import { NotificationsModule } from "./notifications/notifications.module";
@@ -21,6 +22,7 @@ import { UsersModule } from "./users/users.module";
     CompaniesModule,
     ProjectsModule,
     MeetingsModule,
+    DataRoomModule,
   ],
   controllers: [HealthController],
 })
