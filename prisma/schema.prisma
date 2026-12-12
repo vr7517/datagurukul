@@ -30,6 +30,8 @@ model User {
   sessions        Session[]
   tokens          VerificationToken[]
   auditLogs       AuditLog[]          @relation("AuditActor")
+  enrollments     UserCareerEnrollment[]
+  assessments     CareerAssessment[]
   createdAt       DateTime            @default(now())
   updatedAt       DateTime            @updatedAt
 
@@ -91,4 +93,97 @@ enum UserRole {
 enum TokenType {
   EMAIL_VERIFY
   PASSWORD_RESET
+}
+
+model CareerStream {
+  id          String                 @id @default(cuid())
+  slug        String                 @unique
+  title       String
+  description String
+  isPublished Boolean                @default(true)
+  skills      CareerStreamSkill[]
+  steps       CareerPathwayStep[]
+  enrollments UserCareerEnrollment[]
+  assessments CareerAssessment[]
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+}
+
+model Skill {
+  id       String              @id @default(cuid())
+  slug     String              @unique
+  name     String
+  category String
+  streams  CareerStreamSkill[]
+}
+
+model CareerStreamSkill {
+  id             String       @id @default(cuid())
+  careerStreamId String
+  careerStream   CareerStream @relation(fields: [careerStreamId], references: [id], onDelete: Cascade)
+  skillId        String
+  skill          Skill        @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  targetLevel    Int          @default(3)
+  weight         Int          @default(1)
+
+  @@unique([careerStreamId, skillId])
+}
+
+model CareerPathwayStep {
+  id              String          @id @default(cuid())
+  careerStreamId  String
+  careerStream    CareerStream    @relation(fields: [careerStreamId], references: [id], onDelete: Cascade)
+  orderIndex      Int
+  title           String
+  description     String
+  stepType        PathwayStepType
+  recommendedTrack String         @default("STANDARD")
+
+  @@index([careerStreamId, orderIndex])
+}
+
+model UserCareerEnrollment {
+  id               String           @id @default(cuid())
+  userId           String
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerStreamId   String
+  careerStream     CareerStream     @relation(fields: [careerStreamId], references: [id], onDelete: Cascade)
+  status           EnrollmentStatus @default(ACTIVE)
+  recommendedTrack String           @default("STANDARD")
+  progressPercent  Int              @default(0)
+  completedStepIds String[]         @default([])
+  startedAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@unique([userId, careerStreamId])
+  @@index([userId])
+}
+
+model CareerAssessment {
+  id               String       @id @default(cuid())
+  userId           String
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerStreamId   String
+  careerStream     CareerStream @relation(fields: [careerStreamId], references: [id], onDelete: Cascade)
+  score            Int
+  readinessLevel   String
+  recommendedTrack String
+  answers          Json
+  createdAt        DateTime     @default(now())
+
+  @@index([userId, careerStreamId])
+}
+
+enum PathwayStepType {
+  ASSESSMENT
+  FOUNDATION
+  SIMULATION
+  DELIVERABLE
+  EVALUATION
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  PAUSED
 }

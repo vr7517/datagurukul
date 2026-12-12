@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   ApiEnvSchema,
+  EnrollCareerRequestSchema,
   LoginRequestSchema,
   RegisterRequestSchema,
   ServiceHealthSchema,
+  SubmitAssessmentRequestSchema,
 } from "./index";
 
 describe("contracts", () => {
@@ -50,5 +52,16 @@ describe("contracts", () => {
       password: "strong-password-123",
     });
     expect(parsed.email).toBe("analyst@nexora.example");
+  });
+
+  it("validates Career Pathways request schemas", () => {
+    const enroll = EnrollCareerRequestSchema.parse({ careerStreamSlug: "data-analyst" });
+    expect(enroll.careerStreamSlug).toBe("data-analyst");
+
+    const assessment = SubmitAssessmentRequestSchema.parse({
+      careerStreamSlug: "data-analyst",
+      answers: [{ questionId: "q1", selectedOption: "b" }],
+    });
+    expect(assessment.answers).toHaveLength(1);
   });
 });

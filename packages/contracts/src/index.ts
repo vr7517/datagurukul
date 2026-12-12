@@ -84,3 +84,54 @@ export const VerifyEmailRequestSchema = z.object({
   token: z.string().min(16).max(256),
 });
 export type VerifyEmailRequest = z.infer<typeof VerifyEmailRequestSchema>;
+
+export const CareerStreamSummarySchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  title: z.string(),
+  description: z.string(),
+  skills: z.array(
+    z.object({
+      slug: z.string(),
+      name: z.string(),
+      category: z.string(),
+      targetLevel: z.number().int(),
+    }),
+  ),
+  steps: z.array(
+    z.object({
+      id: z.string(),
+      orderIndex: z.number().int(),
+      title: z.string(),
+      description: z.string(),
+      stepType: z.enum(["ASSESSMENT", "FOUNDATION", "SIMULATION", "DELIVERABLE", "EVALUATION"]),
+      recommendedTrack: z.string(),
+    }),
+  ),
+});
+export type CareerStreamSummary = z.infer<typeof CareerStreamSummarySchema>;
+
+export const EnrollCareerRequestSchema = z.object({
+  careerStreamSlug: z.string().min(2).max(64),
+});
+export type EnrollCareerRequest = z.infer<typeof EnrollCareerRequestSchema>;
+
+export const SubmitAssessmentRequestSchema = z.object({
+  careerStreamSlug: z.string().min(2).max(64),
+  answers: z
+    .array(
+      z.object({
+        questionId: z.string().min(1),
+        selectedOption: z.string().min(1),
+      }),
+    )
+    .min(1)
+    .max(20),
+});
+export type SubmitAssessmentRequest = z.infer<typeof SubmitAssessmentRequestSchema>;
+
+export const UpdatePathwayProgressRequestSchema = z.object({
+  careerStreamSlug: z.string().min(2).max(64),
+  completedStepId: z.string().min(1),
+});
+export type UpdatePathwayProgressRequest = z.infer<typeof UpdatePathwayProgressRequestSchema>;

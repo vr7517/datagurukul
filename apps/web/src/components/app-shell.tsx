@@ -24,11 +24,11 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Workplace", href: "/", icon: LayoutDashboard },
+  { label: "Career Pathways", href: "/careers", icon: Briefcase, badge: "Analyst" },
   { label: "Company & Team", href: "#company", icon: Building2, badge: "Nexora" },
   { label: "Meetings", href: "#meetings", icon: MessageSquare },
   { label: "Data Room", href: "#data-room", icon: Database },
   { label: "Workspace", href: "#workspace", icon: Code2 },
-  { label: "Portfolio", href: "#portfolio", icon: Briefcase },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
