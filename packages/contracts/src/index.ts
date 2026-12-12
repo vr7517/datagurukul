@@ -298,3 +298,37 @@ export const PublishPortfolioEntryRequestSchema = z.object({
   isPublic: z.boolean().default(false),
 });
 export type PublishPortfolioEntryRequest = z.infer<typeof PublishPortfolioEntryRequestSchema>;
+
+export const AdminCreateCompanyRequestSchema = z.object({
+  slug: z.string().trim().min(2).max(64).regex(/^[a-z0-9-]+$/),
+  name: z.string().trim().min(2).max(120),
+  industry: z.string().trim().min(2).max(80),
+  summary: z.string().trim().min(10).max(2000),
+});
+export type AdminCreateCompanyRequest = z.infer<typeof AdminCreateCompanyRequestSchema>;
+
+export const AdminCreateScenarioRequestSchema = z.object({
+  slug: z.string().trim().min(2).max(64).regex(/^[a-z0-9-]+$/),
+  title: z.string().trim().min(2).max(160),
+  companySlug: z.string().min(2).max(64),
+  careerSlug: z.string().min(2).max(64),
+  description: z.string().trim().min(10).max(2000),
+  stages: z.array(z.string().min(2)).min(2),
+});
+export type AdminCreateScenarioRequest = z.infer<typeof AdminCreateScenarioRequestSchema>;
+
+export const AdminUpsertRubricRequestSchema = z.object({
+  slug: z.string().trim().min(2).max(64).regex(/^[a-z0-9-]+$/),
+  title: z.string().trim().min(2).max(160),
+  technicalWeight: z.number().int().min(0).max(100),
+  businessWeight: z.number().int().min(0).max(100),
+  outputWeight: z.number().int().min(0).max(100),
+  problemSolvingWeight: z.number().int().min(0).max(100),
+  communicationWeight: z.number().int().min(0).max(100),
+});
+export type AdminUpsertRubricRequest = z.infer<typeof AdminUpsertRubricRequestSchema>;
+
+export const AdminUpdateUserRoleRequestSchema = z.object({
+  role: UserRoleSchema,
+});
+export type AdminUpdateUserRoleRequest = z.infer<typeof AdminUpdateUserRoleRequestSchema>;

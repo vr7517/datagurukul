@@ -33,6 +33,7 @@ const navItems: NavItem[] = [
   { label: "AI Teammates", href: "/teammates", icon: MessageSquare },
   { label: "Evaluations", href: "/evaluations", icon: Briefcase },
   { label: "Portfolio", href: "/portfolio", icon: Briefcase },
+  { label: "Admin", href: "/admin", icon: Building2 },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

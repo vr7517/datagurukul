@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { AdminModule } from "./admin/admin.module";
 import { AiTeammatesModule } from "./ai-teammates/ai-teammates.module";
 import { AuditModule } from "./audit/audit.module";
 import { AuthModule } from "./auth/auth.module";
@@ -33,6 +34,7 @@ import { WorkspaceModule } from "./workspace/workspace.module";
     AiTeammatesModule,
     EvaluationsModule,
     PortfolioModule,
+    AdminModule,
   ],
   controllers: [HealthController],
 })

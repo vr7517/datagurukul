@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  AdminUpsertRubricRequestSchema,
   AiChatRequestSchema,
   ApiEnvSchema,
   AttendMeetingRequestSchema,
@@ -134,5 +135,16 @@ describe("contracts", () => {
       isPublic: false,
     });
     expect(portfolio.isPublic).toBe(false);
+
+    const rubric = AdminUpsertRubricRequestSchema.parse({
+      slug: "nexora-v2",
+      title: "Nexora V2",
+      technicalWeight: 30,
+      businessWeight: 25,
+      outputWeight: 20,
+      problemSolvingWeight: 15,
+      communicationWeight: 10,
+    });
+    expect(rubric.technicalWeight).toBe(30);
   });
 });
