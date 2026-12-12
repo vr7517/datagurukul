@@ -135,3 +135,38 @@ export const UpdatePathwayProgressRequestSchema = z.object({
   completedStepId: z.string().min(1),
 });
 export type UpdatePathwayProgressRequest = z.infer<typeof UpdatePathwayProgressRequestSchema>;
+
+export const VirtualCompanySummarySchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  name: z.string(),
+  industry: z.string(),
+  summary: z.string(),
+  teams: z.array(
+    z.object({
+      id: z.string(),
+      slug: z.string(),
+      name: z.string(),
+      department: z.string(),
+      mission: z.string(),
+    }),
+  ),
+  teammates: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      title: z.string(),
+      roleType: z.enum(["MANAGER", "SENIOR_ANALYST", "DATA_ENGINEER", "STAKEHOLDER", "MENTOR"]),
+      bio: z.string(),
+      teamId: z.string().nullable(),
+      reportsToId: z.string().nullable(),
+    }),
+  ),
+});
+export type VirtualCompanySummary = z.infer<typeof VirtualCompanySummarySchema>;
+
+export const JoinCompanyTeamRequestSchema = z.object({
+  companySlug: z.string().min(2).max(64),
+  teamSlug: z.string().min(2).max(64),
+});
+export type JoinCompanyTeamRequest = z.infer<typeof JoinCompanyTeamRequestSchema>;

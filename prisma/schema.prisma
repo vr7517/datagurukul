@@ -32,6 +32,7 @@ model User {
   auditLogs       AuditLog[]          @relation("AuditActor")
   enrollments     UserCareerEnrollment[]
   assessments     CareerAssessment[]
+  teamMemberships TeamMembership[]
   createdAt       DateTime            @default(now())
   updatedAt       DateTime            @updatedAt
 
@@ -186,4 +187,75 @@ enum EnrollmentStatus {
   ACTIVE
   COMPLETED
   PAUSED
+}
+
+model VirtualCompany {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  name        String
+  industry    String
+  summary     String
+  environment Json?
+  isPublished Boolean           @default(true)
+  teams       VirtualTeam[]
+  teammates   VirtualTeammate[]
+  memberships TeamMembership[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model VirtualTeam {
+  id          String            @id @default(cuid())
+  companyId   String
+  company     VirtualCompany    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  department  String
+  mission     String
+  teammates   VirtualTeammate[]
+  memberships TeamMembership[]
+
+  @@unique([companyId, slug])
+}
+
+model VirtualTeammate {
+  id          String            @id @default(cuid())
+  companyId   String
+  company     VirtualCompany    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  teamId      String?
+  team        VirtualTeam?      @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  name        String
+  title       String
+  roleType    VirtualRoleType
+  bio         String
+  reportsToId String?
+  reportsTo   VirtualTeammate?  @relation("OrgHierarchy", fields: [reportsToId], references: [id], onDelete: SetNull)
+  directReports VirtualTeammate[] @relation("OrgHierarchy")
+
+  @@index([companyId])
+}
+
+model TeamMembership {
+  id              String         @id @default(cuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId       String
+  company         VirtualCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  teamId          String
+  team            VirtualTeam    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  virtualRole     String         @default("Data Analyst")
+  permissionLevel String         @default("MEMBER")
+  joinedAt        DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@unique([userId, companyId])
+  @@index([companyId, teamId])
+}
+
+enum VirtualRoleType {
+  MANAGER
+  SENIOR_ANALYST
+  DATA_ENGINEER
+  STAKEHOLDER
+  MENTOR
 }

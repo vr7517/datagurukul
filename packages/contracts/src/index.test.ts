@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ApiEnvSchema,
   EnrollCareerRequestSchema,
+  JoinCompanyTeamRequestSchema,
   LoginRequestSchema,
   RegisterRequestSchema,
   ServiceHealthSchema,
@@ -63,5 +64,11 @@ describe("contracts", () => {
       answers: [{ questionId: "q1", selectedOption: "b" }],
     });
     expect(assessment.answers).toHaveLength(1);
+
+    const join = JoinCompanyTeamRequestSchema.parse({
+      companySlug: "nexora-commerce",
+      teamSlug: "commercial-analytics",
+    });
+    expect(join.companySlug).toBe("nexora-commerce");
   });
 });
