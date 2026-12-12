@@ -1,0 +1,708 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  users     User[]
+  auditLogs AuditLog[]
+}
+
+model User {
+  id              String              @id @default(cuid())
+  email           String              @unique
+  fullName        String
+  passwordHash    String
+  role            UserRole            @default(LEARNER)
+  isActive        Boolean             @default(true)
+  emailVerifiedAt DateTime?
+  organizationId  String?
+  organization    Organization?       @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  sessions        Session[]
+  tokens          VerificationToken[]
+  auditLogs       AuditLog[]          @relation("AuditActor")
+  enrollments     UserCareerEnrollment[]
+  assessments     CareerAssessment[]
+  teamMemberships TeamMembership[]
+  assignedTasks   Task[]                @relation("TaskAssignee")
+  meetingAttends  MeetingAttendance[]
+  notifications   Notification[]
+  techSelections  TechnologySelection[]
+  executionRuns   CodeExecutionRun[]
+  simulations     SimulationInstance[]
+  aiSessions      AiSession[]
+  submissions     DeliverableSubmission[]
+  evaluationRuns  EvaluationRun[]
+  skillProfiles   SkillProfile[]
+  reportCards     ReportCard[]
+  portfolioEntries PortfolioEntry[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@index([organizationId])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model VerificationToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      TokenType
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, type])
+}
+
+model AuditLog {
+  id             String        @id @default(cuid())
+  actorId        String?
+  actor          User?         @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  action         String
+  resourceType   String
+  resourceId     String?
+  metadata       Json?
+  createdAt      DateTime      @default(now())
+
+  @@index([actorId])
+  @@index([organizationId])
+  @@index([action, createdAt])
+}
+
+enum UserRole {
+  LEARNER
+  MENTOR
+  ORG_ADMIN
+  PLATFORM_ADMIN
+}
+
+enum TokenType {
+  EMAIL_VERIFY
+  PASSWORD_RESET
+}
+
+model CareerStream {
+  id          String                 @id @default(cuid())
+  slug        String                 @unique
+  title       String
+  description String
+  isPublished Boolean                @default(true)
+  skills      CareerStreamSkill[]
+  steps       CareerPathwayStep[]
+  enrollments UserCareerEnrollment[]
+  assessments CareerAssessment[]
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+}
+
+model Skill {
+  id       String              @id @default(cuid())
+  slug     String              @unique
+  name     String
+  category String
+  streams  CareerStreamSkill[]
+}
+
+model CareerStreamSkill {
+  id             String       @id @default(cuid())
+  careerStreamId String
+  careerStream   CareerStream @relation(fields: [careerStreamId], references: [id], onDelete: Cascade)
+  skillId        String
+  skill          Skill        @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  targetLevel    Int          @default(3)
+  weight         Int          @default(1)
+
+  @@unique([careerStreamId, skillId])
+}
+
+model CareerPathwayStep {
+  id              String          @id @default(cuid())
+  careerStreamId  String
+  careerStream    CareerStream    @relation(fields: [careerStreamId], references: [id], onDelete: Cascade)
+  orderIndex      Int
+  title           String
+  description     String
+  stepType        PathwayStepType
+  recommendedTrack String         @default("STANDARD")
+
+  @@index([careerStreamId, orderIndex])
+}
+
+model UserCareerEnrollment {
+  id               String           @id @default(cuid())
+  userId           String
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerStreamId   String
+  careerStream     CareerStream     @relation(fields: [careerStreamId], references: [id], onDelete: Cascade)
+  status           EnrollmentStatus @default(ACTIVE)
+  recommendedTrack String           @default("STANDARD")
+  progressPercent  Int              @default(0)
+  completedStepIds String[]         @default([])
+  startedAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@unique([userId, careerStreamId])
+  @@index([userId])
+}
+
+model CareerAssessment {
+  id               String       @id @default(cuid())
+  userId           String
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerStreamId   String
+  careerStream     CareerStream @relation(fields: [careerStreamId], references: [id], onDelete: Cascade)
+  score            Int
+  readinessLevel   String
+  recommendedTrack String
+  answers          Json
+  createdAt        DateTime     @default(now())
+
+  @@index([userId, careerStreamId])
+}
+
+enum PathwayStepType {
+  ASSESSMENT
+  FOUNDATION
+  SIMULATION
+  DELIVERABLE
+  EVALUATION
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  PAUSED
+}
+
+model VirtualCompany {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  name        String
+  industry    String
+  summary     String
+  environment Json?
+  isPublished Boolean           @default(true)
+  teams       VirtualTeam[]
+  teammates   VirtualTeammate[]
+  memberships TeamMembership[]
+  projects    Project[]
+  datasets    Dataset[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model VirtualTeam {
+  id          String            @id @default(cuid())
+  companyId   String
+  company     VirtualCompany    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  department  String
+  mission     String
+  teammates   VirtualTeammate[]
+  memberships TeamMembership[]
+
+  @@unique([companyId, slug])
+}
+
+model VirtualTeammate {
+  id          String            @id @default(cuid())
+  companyId   String
+  company     VirtualCompany    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  teamId      String?
+  team        VirtualTeam?      @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  name        String
+  title       String
+  roleType    VirtualRoleType
+  bio         String
+  reportsToId String?
+  reportsTo   VirtualTeammate?  @relation("OrgHierarchy", fields: [reportsToId], references: [id], onDelete: SetNull)
+  directReports VirtualTeammate[] @relation("OrgHierarchy")
+
+  @@index([companyId])
+}
+
+model TeamMembership {
+  id              String         @id @default(cuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId       String
+  company         VirtualCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  teamId          String
+  team            VirtualTeam    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  virtualRole     String         @default("Data Analyst")
+  permissionLevel String         @default("MEMBER")
+  joinedAt        DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@unique([userId, companyId])
+  @@index([companyId, teamId])
+}
+
+enum VirtualRoleType {
+  MANAGER
+  SENIOR_ANALYST
+  DATA_ENGINEER
+  STAKEHOLDER
+  MENTOR
+}
+
+model Project {
+  id          String         @id @default(cuid())
+  companyId   String
+  company     VirtualCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  slug        String
+  title       String
+  brief       String
+  status      String         @default("ACTIVE")
+  tasks       Task[]
+  meetings    Meeting[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@unique([companyId, slug])
+}
+
+model Task {
+  id           String           @id @default(cuid())
+  projectId    String
+  project      Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assigneeId   String?
+  assignee     User?            @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  title        String
+  description  String
+  status       TaskStatus       @default(TODO)
+  priority     TaskPriority     @default(MEDIUM)
+  dueAt        DateTime?
+  blockedBy    TaskDependency[] @relation("DependentTask")
+  blocking     TaskDependency[] @relation("BlockingTask")
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([projectId, status])
+  @@index([assigneeId])
+}
+
+model TaskDependency {
+  id              String @id @default(cuid())
+  taskId          String
+  task            Task   @relation("DependentTask", fields: [taskId], references: [id], onDelete: Cascade)
+  dependsOnTaskId String
+  dependsOnTask   Task   @relation("BlockingTask", fields: [dependsOnTaskId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, dependsOnTaskId])
+}
+
+model Meeting {
+  id          String              @id @default(cuid())
+  projectId   String
+  project     Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  meetingType MeetingType         @default(KICKOFF)
+  agenda      String[]
+  notes       String?
+  scheduledAt DateTime
+  attendances MeetingAttendance[]
+  createdAt   DateTime            @default(now())
+
+  @@index([projectId])
+}
+
+model MeetingAttendance {
+  id        String   @id @default(cuid())
+  meetingId String
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notes     String?
+  joinedAt  DateTime @default(now())
+
+  @@unique([meetingId, userId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  kind      String   @default("INFO")
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, readAt])
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  BLOCKED
+  IN_REVIEW
+  DONE
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum MeetingType {
+  KICKOFF
+  STANDUP
+  REVIEW
+  PRESENTATION
+}
+
+model Dataset {
+  id          String           @id @default(cuid())
+  companyId   String
+  company     VirtualCompany   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  description String
+  isPublished Boolean          @default(true)
+  versions    DatasetVersion[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@unique([companyId, slug])
+}
+
+model DatasetVersion {
+  id             String        @id @default(cuid())
+  datasetId      String
+  dataset        Dataset       @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  versionNumber  Int
+  format         DatasetFormat
+  storageKey     String
+  checksumSha256 String
+  rowCount       Int
+  sizeBytes      Int
+  schemaColumns  Json
+  sampleRows     Json?
+  createdAt      DateTime      @default(now())
+
+  @@unique([datasetId, versionNumber])
+}
+
+enum DatasetFormat {
+  CSV
+  PARQUET
+}
+
+model Technology {
+  id            String                @id @default(cuid())
+  slug          String                @unique
+  name          String
+  category      String
+  executionMode TechExecutionMode
+  description   String
+  isRecommended Boolean               @default(false)
+  selections    TechnologySelection[]
+}
+
+model TechnologySelection {
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId    String
+  technologyId String
+  technology   Technology     @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+  choiceMode   TechChoiceMode @default(RECOMMENDED_CHOICE)
+  selectedAt   DateTime       @default(now())
+
+  @@unique([userId, projectId, technologyId])
+  @@index([userId, projectId])
+}
+
+model CodeExecutionRun {
+  id           String            @id @default(cuid())
+  userId       String
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId    String?
+  language     ExecutionLanguage
+  code         String
+  status       String
+  durationMs   Int
+  rowCount     Int               @default(0)
+  outputJson   Json?
+  errorMessage String?
+  createdAt    DateTime          @default(now())
+
+  @@index([userId, createdAt])
+}
+
+enum TechExecutionMode {
+  NATIVE_WORKSPACE
+  GUIDED_SIMULATION
+  FILE_EXCHANGE
+}
+
+enum TechChoiceMode {
+  FREE_CHOICE
+  RECOMMENDED_CHOICE
+  CHALLENGE_MODE
+}
+
+enum ExecutionLanguage {
+  SQL
+  PYTHON
+}
+
+model Scenario {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  title       String
+  companySlug String
+  careerSlug  String
+  description String
+  versions    ScenarioVersion[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model ScenarioVersion {
+  id                     String               @id @default(cuid())
+  scenarioId             String
+  scenario               Scenario             @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  versionNumber          Int
+  stages                 String[]
+  unexpectedRequirements Json
+  isPublished            Boolean              @default(true)
+  isLocked               Boolean              @default(false)
+  instances              SimulationInstance[]
+  createdAt              DateTime             @default(now())
+
+  @@unique([scenarioId, versionNumber])
+}
+
+model SimulationInstance {
+  id                String            @id @default(cuid())
+  userId            String
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenarioVersionId String
+  scenarioVersion   ScenarioVersion   @relation(fields: [scenarioVersionId], references: [id], onDelete: Restrict)
+  status            SimulationStatus  @default(ACTIVE)
+  currentStageIndex Int               @default(0)
+  progressPercent   Int               @default(0)
+  startedAt         DateTime          @default(now())
+  completedAt       DateTime?
+  events            SimulationEvent[]
+
+  @@index([userId, status])
+  @@index([scenarioVersionId])
+}
+
+model SimulationEvent {
+  id           String             @id @default(cuid())
+  instanceId   String
+  instance     SimulationInstance @relation(fields: [instanceId], references: [id], onDelete: Cascade)
+  eventType    String
+  title        String
+  payload      Json?
+  occurredAt   DateTime           @default(now())
+
+  @@index([instanceId, occurredAt])
+}
+
+enum SimulationStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
+
+model AiPersona {
+  id           String        @id @default(cuid())
+  role         AiPersonaRole @unique
+  name         String
+  title        String
+  systemPrompt String
+  allowedTools String[]
+  sessions     AiSession[]
+  createdAt    DateTime      @default(now())
+}
+
+model AiSession {
+  id           String       @id @default(cuid())
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  personaId    String
+  persona      AiPersona    @relation(fields: [personaId], references: [id], onDelete: Cascade)
+  simulationId String?
+  messages     AiMessage[]
+  toolCalls    AiToolCall[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([userId, personaId])
+}
+
+model AiMessage {
+  id        String    @id @default(cuid())
+  sessionId String
+  session   AiSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sender    String
+  content   String
+  createdAt DateTime  @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+model AiToolCall {
+  id          String    @id @default(cuid())
+  sessionId   String
+  session     AiSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  toolName    String
+  arguments   Json
+  status      String
+  result      Json?
+  executedAt  DateTime  @default(now())
+
+  @@index([sessionId, executedAt])
+}
+
+enum AiPersonaRole {
+  PROJECT_MANAGER
+  SENIOR_ANALYST
+  DATA_ENGINEER
+  BUSINESS_STAKEHOLDER
+  CAREER_MENTOR
+}
+
+model Rubric {
+  id                  String          @id @default(cuid())
+  slug                String          @unique
+  title               String
+  technicalWeight     Int             @default(30)
+  businessWeight      Int             @default(25)
+  outputWeight        Int             @default(20)
+  problemSolvingWeight Int            @default(15)
+  communicationWeight Int             @default(10)
+  evaluationRuns      EvaluationRun[]
+  createdAt           DateTime        @default(now())
+}
+
+model DeliverableSubmission {
+  id               String          @id @default(cuid())
+  userId           String
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId        String
+  technologySlug   String
+  executiveSummary String
+  findingsMarkdown String
+  evidenceArtifacts Json
+  completionMinutes Int            @default(45)
+  submittedAt      DateTime        @default(now())
+  evaluationRuns   EvaluationRun[]
+
+  @@index([userId, projectId])
+}
+
+model EvaluationRun {
+  id           String                @id @default(cuid())
+  userId       String
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissionId String
+  submission   DeliverableSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  rubricId     String
+  rubric       Rubric                @relation(fields: [rubricId], references: [id], onDelete: Restrict)
+  status       String                @default("COMPLETED")
+  result       EvaluationResult?
+  createdAt    DateTime              @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model EvaluationResult {
+  id                  String        @id @default(cuid())
+  runId               String        @unique
+  run                 EvaluationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  technicalScore      Int
+  businessScore       Int
+  outputScore         Int
+  problemSolvingScore Int
+  communicationScore  Int
+  weightedScore       Float
+  efficiencyMinutes   Int
+  confidenceScore     Float
+  evidenceCount       Int
+  reviewerFeedback    String
+  evaluatedAt         DateTime      @default(now())
+}
+
+model SkillProfile {
+  id                     String   @id @default(cuid())
+  userId                 String
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skillSlug              String
+  demonstratedProficiency Float
+  confidence             Float
+  evidenceCount          Int
+  lastEvidencedAt        DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@unique([userId, skillSlug])
+}
+
+model ReportCard {
+  id                  String   @id @default(cuid())
+  userId              String
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerSlug          String
+  readinessStatus     String
+  overallProficiency  Float
+  adaptabilityScore   Float
+  evidenceConfidence  Float
+  strengths           String[]
+  improvementAreas    String[]
+  generatedAt         DateTime @default(now())
+
+  @@index([userId, generatedAt])
+}
+
+model PortfolioEntry {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId       String
+  title           String
+  companyName     String
+  verifiedSummary String
+  technologies    String[]
+  weightedScore   Float
+  shareSlug       String   @unique
+  isPublic        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+}

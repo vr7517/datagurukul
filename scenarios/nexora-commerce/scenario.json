@@ -1,0 +1,24 @@
+{
+  "slug": "nexora-revenue-decline",
+  "title": "Revenue Decline Investigation",
+  "companySlug": "nexora-commerce",
+  "careerSlug": "data-analyst",
+  "version": 1,
+  "stages": [
+    "Company Onboarding",
+    "Manager Kickoff",
+    "Data Room Exploration",
+    "Root-Cause Investigation",
+    "Unexpected Business Requirement",
+    "Deliverable & Presentation",
+    "Evaluation & Portfolio"
+  ],
+  "unexpectedRequirements": [
+    {
+      "id": "ur-cfo-margin",
+      "triggerAtStage": 4,
+      "title": "CFO Urgent Request: Refund-Adjusted Net Margin by Category",
+      "description": "Before the executive readout, quantify how discount stacking and Apparel return rates affect net margin per category."
+    }
+  ]
+}

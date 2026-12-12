@@ -1,0 +1,6 @@
+order_id,order_date,region,category,gross_amount,discount_amount,net_amount,payment_status
+ORD-1001,2026-09-01,North,Electronics,420.00,20.00,400.00,PAID
+ORD-1002,2026-09-02,West,Apparel,180.00,45.00,135.00,PAID
+ORD-1003,2026-09-03,South,Home,250.00,75.00,175.00,PAID
+ORD-1004,2026-09-04,East,Apparel,140.00,56.00,84.00,REFUNDED
+ORD-1005,2026-09-05,West,Electronics,390.00,117.00,273.00,PAID

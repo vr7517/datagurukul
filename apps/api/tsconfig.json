@@ -1,0 +1,8 @@
+{
+  "extends": "@datagurukul/typescript-config/nestjs.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src"]
+}

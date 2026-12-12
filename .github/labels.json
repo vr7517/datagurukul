@@ -1,0 +1,12 @@
+[
+  { "name": "type:feature", "color": "0E8A16", "description": "New feature or module capability" },
+  { "name": "type:bug", "color": "D73A4A", "description": "Something isn't working" },
+  { "name": "type:docs", "color": "0075CA", "description": "Documentation or ADR updates" },
+  { "name": "type:chore", "color": "EDEDED", "description": "Tooling, CI, or maintenance" },
+  { "name": "security", "color": "B60205", "description": "Security, RBAC, tenant isolation, or sandbox" },
+  { "name": "priority:critical", "color": "B60205", "description": "Blocking release or security issue" },
+  { "name": "priority:high", "color": "D93F0B", "description": "High priority milestone item" },
+  { "name": "phase:0-planning", "color": "5319E7", "description": "Phase 0 audit and planning" },
+  { "name": "phase:1-foundation", "color": "1D76DB", "description": "Phase 1 monorepo and service foundation" },
+  { "name": "scenario:nexora", "color": "647D91", "description": "Nexora Commerce MVP scenario" }
+]
