@@ -1,0 +1,23 @@
+[project]
+name = "datagurukul-execution"
+version = "0.1.0"
+description = "Isolated Python and SQL execution service for DataGurukul"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.34.0",
+  "pydantic>=2.10.0",
+  "duckdb>=1.1.3",
+  "polars>=1.18.0",
+  "pandas>=2.2.3",
+  "pyarrow>=18.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.4",
+  "httpx>=0.28.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
