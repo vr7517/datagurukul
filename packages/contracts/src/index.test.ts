@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   ApiEnvSchema,
+  AttendMeetingRequestSchema,
   EnrollCareerRequestSchema,
   JoinCompanyTeamRequestSchema,
   LoginRequestSchema,
   RegisterRequestSchema,
   ServiceHealthSchema,
   SubmitAssessmentRequestSchema,
+  UpdateTaskStatusRequestSchema,
 } from "./index";
 
 describe("contracts", () => {
@@ -70,5 +72,10 @@ describe("contracts", () => {
       teamSlug: "commercial-analytics",
     });
     expect(join.companySlug).toBe("nexora-commerce");
+
+    expect(UpdateTaskStatusRequestSchema.parse({ status: "IN_PROGRESS" }).status).toBe("IN_PROGRESS");
+    expect(AttendMeetingRequestSchema.parse({ notes: "Confirmed AOV hypothesis" }).notes).toContain(
+      "AOV",
+    );
   });
 });

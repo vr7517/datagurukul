@@ -170,3 +170,19 @@ export const JoinCompanyTeamRequestSchema = z.object({
   teamSlug: z.string().min(2).max(64),
 });
 export type JoinCompanyTeamRequest = z.infer<typeof JoinCompanyTeamRequestSchema>;
+
+export const TaskStatusSchema = z.enum(["TODO", "IN_PROGRESS", "BLOCKED", "IN_REVIEW", "DONE"]);
+export type TaskStatus = z.infer<typeof TaskStatusSchema>;
+
+export const TaskPrioritySchema = z.enum(["LOW", "MEDIUM", "HIGH", "CRITICAL"]);
+export type TaskPriority = z.infer<typeof TaskPrioritySchema>;
+
+export const UpdateTaskStatusRequestSchema = z.object({
+  status: TaskStatusSchema,
+});
+export type UpdateTaskStatusRequest = z.infer<typeof UpdateTaskStatusRequestSchema>;
+
+export const AttendMeetingRequestSchema = z.object({
+  notes: z.string().trim().max(2000).optional(),
+});
+export type AttendMeetingRequest = z.infer<typeof AttendMeetingRequestSchema>;

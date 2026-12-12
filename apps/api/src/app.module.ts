@@ -4,11 +4,24 @@ import { AuthModule } from "./auth/auth.module";
 import { CareersModule } from "./careers/careers.module";
 import { CompaniesModule } from "./companies/companies.module";
 import { HealthController } from "./health/health.controller";
+import { MeetingsModule } from "./meetings/meetings.module";
+import { NotificationsModule } from "./notifications/notifications.module";
 import { PrismaModule } from "./prisma/prisma.module";
+import { ProjectsModule } from "./projects/projects.module";
 import { UsersModule } from "./users/users.module";
 
 @Module({
-  imports: [PrismaModule, AuditModule, AuthModule, UsersModule, CareersModule, CompaniesModule],
+  imports: [
+    PrismaModule,
+    AuditModule,
+    NotificationsModule,
+    AuthModule,
+    UsersModule,
+    CareersModule,
+    CompaniesModule,
+    ProjectsModule,
+    MeetingsModule,
+  ],
   controllers: [HealthController],
 })
 export class AppModule {}
